@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class DepartmentCatalog extends Model
 {
@@ -21,5 +22,10 @@ class DepartmentCatalog extends Model
         return [
             'is_published' => 'boolean',
         ];
+    }
+
+    public function facilityDepartments(): HasMany
+    {
+        return $this->hasMany(FacilityDepartment::class, 'department_catalog_id');
     }
 }

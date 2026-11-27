@@ -112,7 +112,9 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     'X-Requested-With': 'XMLHttpRequest',
   };
 
-  if (body !== undefined) {
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+
+  if (body !== undefined && !isFormData) {
     headers['Content-Type'] = 'application/json';
   }
 
@@ -128,7 +130,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     method,
     credentials: 'include',
     headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
   });
 
   if (response.status === 401 && !skipAuth && retryOnUnauthorized && path !== '/auth/refresh') {
@@ -162,4 +164,36 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
 
   return parsed;
+}
+
+export async function fetchAuthorizedBlob(
+  path: string,
+  retryOnUnauthorized = true
+): Promise<Blob> {
+  const headers: Record<string, string> = {
+    'X-Requested-With': 'XMLHttpRequest',
+  };
+
+  if (inMemoryAccessToken) {
+    headers['Authorization'] = `Bearer ${inMemoryAccessToken}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'GET',
+    credentials: 'include',
+    headers,
+  });
+
+  if (response.status === 401 && retryOnUnauthorized) {
+    const newAccessToken = await performTokenRefresh();
+    if (newAccessToken) {
+      return fetchAuthorizedBlob(path, false);
+    }
+  }
+
+  if (!response.ok) {
+    throw new ApiClientError(response.status, 'BLOB_FETCH_ERROR', 'Unable to retrieve protected file.');
+  }
+
+  return response.blob();
 }

@@ -3,12 +3,14 @@
 use App\Http\Middleware\JwtAuthenticate;
 use App\Http\Middleware\RequireRole;
 use App\Http\Middleware\VerifyCsrfOrOrigin;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -75,4 +77,22 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return null;
         });
+
+        $forbiddenHandler = function (Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'data' => null,
+                    'error' => [
+                        'code' => 'FORBIDDEN',
+                        'message' => 'You do not have permission to perform this action.',
+                    ],
+                ], 403);
+            }
+
+            return null;
+        };
+
+        $exceptions->render(fn (AuthorizationException $e, Request $request) => $forbiddenHandler($request));
+        $exceptions->render(fn (AccessDeniedHttpException $e, Request $request) => $forbiddenHandler($request));
     })->create();

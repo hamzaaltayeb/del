@@ -46,9 +46,28 @@ export const MainLayout: React.FC = () => {
               <>
                 <NavLink
                   to="/dashboard"
+                  end
                   className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
                 >
                   {t.nav.dashboard}
+                </NavLink>
+                <NavLink
+                  to="/dashboard/facilities"
+                  className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                >
+                  {t.nav.facilitiesManagement}
+                </NavLink>
+                <NavLink
+                  to="/dashboard/staff"
+                  className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                >
+                  {t.nav.staff}
+                </NavLink>
+                <NavLink
+                  to="/dashboard/assignments"
+                  className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                >
+                  {t.nav.assignments}
                 </NavLink>
                 <NavLink
                   to="/profile"

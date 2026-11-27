@@ -38,6 +38,14 @@ return [
             'report' => false,
         ],
 
+        'facility_images' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/facility-images'),
+            'serve' => false,
+            'throw' => true,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

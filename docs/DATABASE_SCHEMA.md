@@ -68,3 +68,59 @@ Reference catalog of laboratory, radiology, and ultrasound tests.
 ### 8. `medicine_catalog`
 Reference catalog of essential medicines (no stock quantities in Phase 1).
 - `id`, `code` (UNIQUE), `generic_name_ar`, `generic_name_en`, `dosage_form`, `strength`, `is_published`, `created_at`, `updated_at`
+
+
+---
+
+## Phase 2 Tables
+
+### 9. `health_facilities`
+Stores health facilities linked to `localities`.
+- `id` (BIGINT UNSIGNED PK), `code` (VARCHAR 40, UNIQUE), `name_ar`, `name_en`
+- `facility_type` (`TEACHING_HOSPITAL`, `GENERAL_HOSPITAL`, `SPECIALTY_HOSPITAL`, `RURAL_HOSPITAL`, `HEALTH_CENTER`, `PRIMARY_CARE_UNIT`)
+- `ownership_type` (`GOVERNMENT`, `MILITARY_POLICE`, `NGO`, `PRIVATE`)
+- `locality_id` (FK -> `localities.id` ON DELETE RESTRICT)
+- `address_ar`, `address_en`, `public_phone`, `internal_phone`, `internal_email`
+- `operational_status` (`ACTIVE`, `PARTIAL`, `SUSPENDED`, `CLOSED`), `is_emergency_24_7`
+- `total_beds`, `icu_beds` (CHECK `icu_beds <= total_beds`)
+- `publication_status` (`DRAFT`, `PUBLISHED`, `ARCHIVED`), `published_at`, `archived_at`, `archive_reason`, `notes`
+- `created_by_user_id`, `updated_by_user_id`, `archived_by_user_id` (FKs -> `user_accounts.id` ON DELETE SET NULL)
+
+### 10. `facility_departments`
+Relational link between `health_facilities` and the fixed 15-entry `department_catalog`.
+- `id` (BIGINT UNSIGNED PK), `facility_id` (FK -> `health_facilities.id` ON DELETE CASCADE), `department_catalog_id` (FK -> `department_catalog.id` ON DELETE RESTRICT)
+- Unique constraint: `(facility_id, department_catalog_id)`
+- Unique composite index `(id, facility_id)` for composite FK enforcement in `staff_assignments`
+- `is_active`, `operational_status` (`OPERATIONAL`, `LIMITED`, `SUSPENDED`), `bed_capacity`, `service_hours`, `is_public_visible`, `notes`
+
+### 11. `staff_members`
+Healthcare workforce records (no login accounts).
+- `id` (BIGINT UNSIGNED PK), `employee_code` (UNIQUE), `full_name_ar`, `full_name_en`
+- `cadre_category`, `specialization_ar`, `specialization_en`, `license_number`
+- `employment_type`, `employment_status`
+- `primary_facility_id` (FK -> `health_facilities.id` ON DELETE SET NULL)
+- `private_phone`, `private_email`, `national_id_masked`, `notes`
+
+### 12. `staff_assignments`
+Tracks current and historical staff assignments to facilities and departments.
+- `id` (BIGINT UNSIGNED PK), `staff_member_id` (FK -> `staff_members.id` ON DELETE CASCADE)
+- `facility_id` (FK -> `health_facilities.id` ON DELETE CASCADE)
+- `facility_department_id` (NULLABLE)
+- Composite FK `(facility_department_id, facility_id)` -> `facility_departments(id, facility_id)` preventing cross-facility department assignment at the DB layer
+- `assignment_role_ar`, `assignment_role_en`, `start_date`, `end_date`, `is_current`, `status` (`ACTIVE`, `COMPLETED`, `TRANSFERRED`, `CANCELLED`), `notes`
+
+### 13. `facility_equipment`
+Facility and department equipment inventory (never exposed publicly).
+- `id` (BIGINT UNSIGNED PK), `facility_id` (FK -> `health_facilities.id` ON DELETE CASCADE), `facility_department_id` (FK -> `facility_departments.id` ON DELETE SET NULL)
+- `asset_code`, `name_ar`, `name_en`, `category`, `quantity_total`, `quantity_functional` (CHECK `quantity_functional <= quantity_total`), `condition_status`, `manufacturer`, `model_number`, `serial_number`, `last_inspected_at`, `notes`
+
+### 14. `facility_images`
+Metadata for uploaded facility images stored on the private `facility_images` disk (no binary blobs in DB).
+- `id` (BIGINT UNSIGNED PK), `facility_id` (FK -> `health_facilities.id` ON DELETE CASCADE)
+- `visibility` (`PUBLIC`, `PRIVATE`), `image_type`, `caption_ar`, `caption_en`, `is_primary`
+- `storage_disk`, `storage_path`, `original_filename`, `mime_type`, `file_size_bytes`, `width_px`, `height_px`, `sha256_checksum`, `uploaded_by_user_id`
+
+### 15. `facility_needs`
+Facility operational needs and priorities (internal only).
+- `id` (BIGINT UNSIGNED PK), `facility_id` (FK -> `health_facilities.id` ON DELETE CASCADE), `facility_department_id` (FK -> `facility_departments.id` ON DELETE SET NULL)
+- `category`, `title_ar`, `title_en`, `description`, `priority` (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), `requested_quantity`, `unit_label`, `status`, `reported_date`, `target_date`, `resolved_at`, `internal_notes`
