@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             StatisticalIndicatorSeeder::class,
             DiagnosticTestCatalogSeeder::class,
             MedicineCatalogSeeder::class,
+            LabSupplyCatalogSeeder::class,
         ]);
     }
 }

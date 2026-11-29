@@ -124,3 +124,40 @@ Metadata for uploaded facility images stored on the private `facility_images` di
 Facility operational needs and priorities (internal only).
 - `id` (BIGINT UNSIGNED PK), `facility_id` (FK -> `health_facilities.id` ON DELETE CASCADE), `facility_department_id` (FK -> `facility_departments.id` ON DELETE SET NULL)
 - `category`, `title_ar`, `title_en`, `description`, `priority` (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), `requested_quantity`, `unit_label`, `status`, `reported_date`, `target_date`, `resolved_at`, `internal_notes`
+
+---
+
+## Phase 3 Tables
+
+### 16. `warehouses`
+Stores central, regional, and facility-level stores (`CENTRAL_WAREHOUSE`, `REGIONAL_WAREHOUSE`, `FACILITY_STORE`, `PHARMACY_STORE`, `LABORATORY_STORE`, `OXYGEN_STORE`).
+- `id` (BIGINT UNSIGNED PK), `code` (UNIQUE), `name_ar`, `name_en`, `warehouse_type` (CHECK constraint)
+- `facility_id` (FK -> `health_facilities.id` ON DELETE RESTRICT NULLABLE), `locality_id` (FK -> `localities.id` ON DELETE RESTRICT NULLABLE), `facility_department_id` (FK -> `facility_departments.id` ON DELETE SET NULL NULLABLE)
+- `is_active`, `notes`, `created_by_user_id`, `updated_by_user_id`
+
+### 17. `lab_supply_catalog`
+Extensible catalog of laboratory reagents, consumables, test kits, and control materials (`REAGENT`, `CONSUMABLE`, `KIT`, `CONTROL`).
+
+### 18. `inventory_batches`
+Shared batch inventory for medicines (`medicine_catalog_id`) and lab supplies (`lab_supply_catalog_id`) across warehouses.
+- `id` (BIGINT UNSIGNED PK), `warehouse_id` (FK -> `warehouses.id` ON DELETE RESTRICT), `item_type` (`MEDICINE` | `LAB_SUPPLY`)
+- `batch_number`, `unit_of_measure`, `quantity_received`, `quantity_remaining`, `low_stock_threshold`, `manufacturing_date`, `expiry_date`
+- Unique constraints: `(warehouse_id, medicine_catalog_id, batch_number)` and `(warehouse_id, lab_supply_catalog_id, batch_number)`
+- CHECK constraints: non-negative quantities, polymorphic item reference integrity, `expiry_date >= manufacturing_date`
+- Composite FEFO indexes: `(warehouse_id, item_type, medicine_catalog_id, expiry_date, quantity_remaining)` and `(warehouse_id, item_type, lab_supply_catalog_id, expiry_date, quantity_remaining)`
+
+### 19. `warehouse_transfers` & 20. `warehouse_transfer_items`
+Inter-warehouse stock transfer headers and item allocations (`DISPATCHED`, `PARTIALLY_RECEIVED`, `RECEIVED`, `CANCELLED`).
+- Enforces `source_warehouse_id <> destination_warehouse_id` and `quantity_received + discrepancy_quantity <= quantity_dispatched`.
+
+### 21. `stock_ledger_entries`
+**Append-only** immutable stock movement ledger (`OPENING_BALANCE`, `RECEIPT`, `ISSUE`, `TRANSFER_OUT`, `TRANSFER_IN`, `RETURN`, `ADJUSTMENT`, `LOSS_DAMAGE`, `EXPIRY_DISPOSAL`).
+- Runtime user `nile_health_app` granted `SELECT, INSERT` only; Eloquent `updating`/`deleting` blocked via `LogicException`.
+- CHECK constraint `balance_after >= 0`.
+
+### 22. `facility_diagnostic_tests`
+Facility-level test readiness linking `health_facilities` to `diagnostic_test_catalog`, `facility_departments`, Phase 2 `facility_equipment`, and `lab_supply_catalog` (no patient data).
+- Unique constraint: `(facility_id, diagnostic_test_catalog_id)`.
+
+### 23. `oxygen_cylinders` & 24. `oxygen_cylinder_movements`
+Tracks serialized medical oxygen cylinders (`FULL`, `EMPTY`, `IN_USE`, `MAINTENANCE`, `DAMAGED`, `WITHDRAWN`, `CHECK capacity_liters > 0`) and their **append-only** lifecycle movements (`RECEIVE`, `FILL`, `DISPATCH`, `RETURN`, `TRANSFER`, `MAINTENANCE_START`, `MAINTENANCE_COMPLETE`, `MARK_DAMAGED`, `WITHDRAW`, `ADJUSTMENT`). Runtime MySQL user holds `SELECT, INSERT` only on `oxygen_cylinder_movements`.

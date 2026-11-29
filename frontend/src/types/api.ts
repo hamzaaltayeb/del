@@ -365,3 +365,243 @@ export interface FacilityNeed {
   created_at: string;
   updated_at: string;
 }
+
+export type WarehouseType =
+  | 'CENTRAL_WAREHOUSE'
+  | 'REGIONAL_WAREHOUSE'
+  | 'FACILITY_STORE'
+  | 'PHARMACY_STORE'
+  | 'LABORATORY_STORE'
+  | 'OXYGEN_STORE';
+
+export interface Warehouse {
+  id: number;
+  code: string;
+  name_ar: string;
+  name_en: string | null;
+  warehouse_type: WarehouseType;
+  facility_id: number | null;
+  locality_id: number | null;
+  facility_department_id: number | null;
+  is_active: boolean;
+  notes: string | null;
+  facility?: { id: number; code: string; name_ar: string; name_en: string } | null;
+  locality?: { id: number; code: string; name_ar: string; name_en: string } | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WarehouseStockReconciliation {
+  batch_remaining_total: number;
+  ledger_delta_total: number;
+  is_consistent: boolean;
+}
+
+export interface WarehouseDetailResponse {
+  warehouse: Warehouse;
+  stock_reconciliation: WarehouseStockReconciliation;
+}
+
+export type LabSupplyCategory = 'REAGENT' | 'CONSUMABLE' | 'KIT' | 'CONTROL';
+
+export interface LabSupplyItem {
+  id: number;
+  code: string;
+  name_ar: string;
+  name_en: string | null;
+  category: LabSupplyCategory;
+  unit_of_measure: string;
+  is_published: boolean;
+}
+
+export type InventoryItemType = 'MEDICINE' | 'LAB_SUPPLY';
+
+export type StockMovementType =
+  | 'OPENING_BALANCE'
+  | 'RECEIPT'
+  | 'ISSUE'
+  | 'TRANSFER_OUT'
+  | 'TRANSFER_IN'
+  | 'RETURN'
+  | 'ADJUSTMENT'
+  | 'LOSS_DAMAGE'
+  | 'EXPIRY_DISPOSAL';
+
+export interface InventoryBatch {
+  id: number;
+  warehouse_id: number;
+  item_type: InventoryItemType;
+  medicine_catalog_id: number | null;
+  lab_supply_catalog_id: number | null;
+  batch_number: string;
+  unit_of_measure: string;
+  quantity_received: string;
+  quantity_remaining: string;
+  low_stock_threshold: string;
+  manufacturing_date: string | null;
+  expiry_date: string | null;
+  receiving_reference: string | null;
+  supplier_name: string | null;
+  storage_location: string | null;
+  received_at: string;
+  warehouse?: {
+    id: number;
+    code: string;
+    name_ar: string;
+    name_en: string | null;
+    warehouse_type: WarehouseType;
+    facility_id: number | null;
+  };
+  medicine?: MedicineReference | null;
+  lab_supply?: LabSupplyItem | null;
+}
+
+export interface InventoryAlertsResponse {
+  days_window: number;
+  counts: {
+    expired: number;
+    near_expiry: number;
+    low_stock: number;
+    zero_stock: number;
+  };
+  expired: InventoryBatch[];
+  near_expiry: InventoryBatch[];
+  low_stock: InventoryBatch[];
+  zero_stock: InventoryBatch[];
+}
+
+export interface StockLedgerEntry {
+  id: number;
+  reference_code: string;
+  warehouse_id: number;
+  batch_id: number;
+  item_type: InventoryItemType;
+  movement_type: StockMovementType;
+  quantity_delta: string;
+  balance_after: string;
+  reason: string | null;
+  is_exceptional_expired_issue: boolean;
+  performed_at: string;
+  warehouse?: { id: number; code: string; name_ar: string; name_en: string | null };
+  batch?: { id: number; batch_number: string; expiry_date: string | null; unit_of_measure: string };
+  medicine?: MedicineReference | null;
+  lab_supply?: LabSupplyItem | null;
+  destination_facility?: { id: number; code: string; name_ar: string; name_en: string } | null;
+  destination_warehouse?: { id: number; code: string; name_ar: string; name_en: string | null } | null;
+  performed_by?: { id: number; full_name: string; role: UserRole } | null;
+}
+
+export type TransferStatus = 'DISPATCHED' | 'PARTIALLY_RECEIVED' | 'RECEIVED' | 'CANCELLED';
+
+export interface WarehouseTransferItem {
+  id: number;
+  transfer_id: number;
+  source_batch_id: number;
+  destination_batch_id: number | null;
+  quantity_dispatched: string;
+  quantity_received: string;
+  discrepancy_quantity: string;
+  discrepancy_reason: string | null;
+  source_batch?: InventoryBatch;
+}
+
+export interface WarehouseTransfer {
+  id: number;
+  transfer_reference: string;
+  source_warehouse_id: number;
+  destination_warehouse_id: number;
+  status: TransferStatus;
+  notes: string | null;
+  discrepancy_notes: string | null;
+  dispatched_at: string;
+  received_at: string | null;
+  source_warehouse?: { id: number; code: string; name_ar: string; name_en: string | null };
+  destination_warehouse?: { id: number; code: string; name_ar: string; name_en: string | null };
+  items: WarehouseTransferItem[];
+}
+
+export type LabAvailabilityStatus = 'AVAILABLE' | 'LIMITED' | 'UNAVAILABLE' | 'MAINTENANCE';
+
+export interface FacilityDiagnosticTest {
+  id: number;
+  facility_id: number;
+  diagnostic_test_catalog_id: number;
+  facility_department_id: number | null;
+  facility_equipment_id: number | null;
+  required_lab_supply_id: number | null;
+  is_available: boolean;
+  availability_status: LabAvailabilityStatus;
+  notes: string | null;
+  diagnostic_test?: DiagnosticTestReference;
+  department?: FacilityDepartment | null;
+  equipment?: FacilityEquipment | null;
+  required_lab_supply?: LabSupplyItem | null;
+}
+
+export type OxygenCylinderStatus =
+  | 'FULL'
+  | 'EMPTY'
+  | 'IN_USE'
+  | 'MAINTENANCE'
+  | 'DAMAGED'
+  | 'WITHDRAWN';
+
+export type OxygenMovementType =
+  | 'RECEIVE'
+  | 'FILL'
+  | 'DISPATCH'
+  | 'RETURN'
+  | 'TRANSFER'
+  | 'MAINTENANCE_START'
+  | 'MAINTENANCE_COMPLETE'
+  | 'MARK_DAMAGED'
+  | 'WITHDRAW'
+  | 'ADJUSTMENT';
+
+export interface OxygenCylinderMovement {
+  id: number;
+  oxygen_cylinder_id: number;
+  reference_code: string;
+  movement_type: OxygenMovementType;
+  from_status: OxygenCylinderStatus;
+  to_status: OxygenCylinderStatus;
+  from_facility_id?: number | null;
+  to_facility_id?: number | null;
+  from_department_id?: number | null;
+  to_department_id?: number | null;
+  pressure_bar: string | null;
+  volume_liters: string | null;
+  reason: string | null;
+  performed_at: string;
+  from_facility?: { id: number; code: string; name_ar: string; name_en: string } | null;
+  to_facility?: { id: number; code: string; name_ar: string; name_en: string } | null;
+  performed_by?: { id: number; full_name: string; role: UserRole } | null;
+}
+
+export interface OxygenCylinder {
+  id: number;
+  facility_id: number;
+  warehouse_id: number | null;
+  facility_department_id: number | null;
+  serial_number: string;
+  capacity_liters: string;
+  gas_type: string;
+  status: OxygenCylinderStatus;
+  current_location_note: string | null;
+  last_filled_at: string | null;
+  last_inspected_at: string | null;
+  notes: string | null;
+  facility?: { id: number; code: string; name_ar: string; name_en: string };
+  warehouse?: { id: number; code: string; name_ar: string; name_en: string | null } | null;
+  department?: FacilityDepartment | null;
+  movements?: OxygenCylinderMovement[];
+}
+
+export interface OxygenSummaryCounts {
+  full: number;
+  empty: number;
+  in_use: number;
+  maintenance: number;
+  damaged: number;
+  withdrawn: number;
+}

@@ -204,7 +204,10 @@ class FacilityController extends Controller
             || $facility->equipment()->exists()
             || $facility->images()->exists()
             || $facility->needs()->exists()
-            || $facility->primaryStaff()->exists();
+            || $facility->primaryStaff()->exists()
+            || $facility->warehouses()->exists()
+            || $facility->diagnosticTests()->exists()
+            || $facility->oxygenCylinders()->exists();
 
         if ($hasDependencies) {
             return $this->errorResponse(

@@ -32,11 +32,13 @@ class ConfigureDbPrivilegesCommand extends Command
 
         DB::statement("REVOKE ALL PRIVILEGES, GRANT OPTION FROM '{$user}'@'{$host}'");
 
+        $appendOnlyTables = ['audit_logs', 'stock_ledger_entries', 'oxygen_cylinder_movements'];
+
         foreach ($tables as $row) {
             $tableName = $row->table_name ?? $row->TABLE_NAME;
-            if ($tableName === 'audit_logs') {
+            if (in_array($tableName, $appendOnlyTables, true)) {
                 DB::statement(
-                    "GRANT SELECT, INSERT ON `{$database}`.`audit_logs` TO '{$user}'@'{$host}'"
+                    "GRANT SELECT, INSERT ON `{$database}`.`{$tableName}` TO '{$user}'@'{$host}'"
                 );
             } else {
                 DB::statement(

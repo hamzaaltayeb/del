@@ -19,6 +19,10 @@ const FacilityDetailAdminPage = lazy(
 );
 const StaffListPage = lazy(() => import('../features/admin/staff/StaffListPage'));
 const AssignmentsPage = lazy(() => import('../features/admin/staff/AssignmentsPage'));
+const PharmacyPage = lazy(() => import('../features/admin/phase3/PharmacyPage'));
+const WarehousePage = lazy(() => import('../features/admin/phase3/WarehousePage'));
+const LaboratoryPage = lazy(() => import('../features/admin/phase3/LaboratoryPage'));
+const OxygenPage = lazy(() => import('../features/admin/phase3/OxygenPage'));
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -82,6 +86,38 @@ export const AppRoutes: React.FC = () => {
             element={
               <ProtectedRoute>
                 <AssignmentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/pharmacy"
+            element={
+              <ProtectedRoute>
+                <PharmacyPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/warehouses"
+            element={
+              <ProtectedRoute>
+                <WarehousePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/laboratory"
+            element={
+              <ProtectedRoute>
+                <LaboratoryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/oxygen"
+            element={
+              <ProtectedRoute>
+                <OxygenPage />
               </ProtectedRoute>
             }
           />

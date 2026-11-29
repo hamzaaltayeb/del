@@ -135,3 +135,44 @@ All nested facility routes use Laravel `scopeBindings()` so cross-facility IDOR 
 - `POST /api/v1/staff-assignments` — Create assignment (validates department belongs to the same facility).
 - `PUT|PATCH /api/v1/staff-assignments/{staffAssignment}` — Update assignment.
 - `POST /api/v1/staff-assignments/{staffAssignment}/end` — End current assignment while preserving historical record.
+
+---
+
+## Phase 3 — Specialized Operational Modules (Protected: `jwt.auth`)
+
+Public facility endpoints (`/api/v1/public/facilities*`) do **not** expose any warehouse stock, medicine batches, reagent supplies, oxygen cylinder inventories, or movement ledgers.
+
+### Warehouses (`WarehouseController`, `WarehousePolicy`)
+- `GET /api/v1/warehouses` — List warehouses with filters (`facility_id`, `warehouse_type`, `is_active`, `q`).
+- `POST /api/v1/warehouses` — Create warehouse (`CENTRAL_WAREHOUSE`, `REGIONAL_WAREHOUSE`, `FACILITY_STORE`, `PHARMACY_STORE`, `LABORATORY_STORE`, `OXYGEN_STORE`).
+- `GET /api/v1/warehouses/{warehouse}` — Warehouse detail with real-time batch vs. ledger reconciliation check (`stock_reconciliation`: `batch_remaining_total`, `ledger_delta_total`, `is_consistent`).
+- `PUT|PATCH /api/v1/warehouses/{warehouse}` — Update warehouse attributes/status (`name_ar`, `name_en`, `warehouse_type`, `locality_id`, `is_active`, `notes`).
+- `DELETE /api/v1/warehouses/{warehouse}` — `SYSTEM_ADMIN` only (`403` for `MINISTRY_USER`, `409` if batch/transfer history exists).
+
+### Pharmacy & Unified Inventory / FEFO (`InventoryController`, `InventoryBatchPolicy`)
+- `GET /api/v1/inventory/batches` — List medicine & lab-supply batches ordered FEFO-first, with `warehouse_id`, `facility_id`, `item_type`, `expiry_status`, `low_stock_only`, and search (`q`) filters.
+- `GET /api/v1/inventory/alerts` — Exact database counts (`expired`, `near_expiry`, `low_stock`, `zero_stock`) and up to 50 item-level batch records per alert category (`days`, default 90).
+- `POST /api/v1/inventory/receive` — Transactional batch receipt (`RECEIPT` / `OPENING_BALANCE`) creating an immutable ledger entry + atomic audit log; validates `expiry_date >= manufacturing_date` and returns `422 DUPLICATE_BATCH` cleanly on duplicate `(warehouse, item, batch_number)` races.
+- `POST /api/v1/inventory/issue-fefo` — Backend-enforced FEFO allocation across eligible non-expired batches with `lockForUpdate()`; cross-facility issues are rejected unless `allow_cross_facility_emergency=true` by `SYSTEM_ADMIN` with a documented `reason`; exceptional expired override also requires `SYSTEM_ADMIN` + documented `reason`.
+- `POST /api/v1/inventory/batches/{batch}/movement` — Record `RETURN` (locked & capped by net previously issued unreturned balance), `LOSS_DAMAGE`, `EXPIRY_DISPOSAL`, or `ADJUSTMENT` (`ADJUSTMENT` restricted to `SYSTEM_ADMIN` only).
+- `GET /api/v1/inventory/ledger` — Immutable stock movement ledger (filterable by `warehouse_id`, `batch_id`, `item_type`, `movement_type`, `reference_code`).
+- `POST /api/v1/medicines` — Authorized extension of `medicine_catalog`.
+- `GET /api/v1/lab-supplies` / `POST /api/v1/lab-supplies` — List and extend `lab_supply_catalog`.
+
+### Warehouse Transfers (`WarehouseTransferController`)
+- `GET /api/v1/warehouse-transfers` — List inter-warehouse transfers with item details.
+- `POST /api/v1/warehouse-transfers` — Dispatch multi-item transfer (`distinct` `source_batch_id` items; locks source batches, deducts stock, writes `TRANSFER_OUT` ledger entries).
+- `POST /api/v1/warehouse-transfers/{transfer}/confirm-receipt` — Confirm full or partial receipt with exact transfer-item coverage (rejects duplicate `transfer_item_id`, omitted items, foreign transfer items, over-receipt, missing `discrepancy_reason`, or inactive destination warehouse), creates/increments destination batch, writes `TRANSFER_IN` entries, and marks transfer `RECEIVED` or `PARTIALLY_RECEIVED`.
+- `POST /api/v1/warehouse-transfers/{transfer}/cancel` — Cancel an unreceived `DISPATCHED` transfer with mandatory `reason`; atomically restores original source batch balances, writes `ADJUSTMENT` ledger entries, and marks transfer `CANCELLED`.
+
+### Facility Laboratory Operations (`FacilityLabController`, `FacilityDiagnosticTestPolicy`)
+- `GET /api/v1/facilities/{facility}/lab-tests` — List facility-configured diagnostic tests linked to Phase 2 departments/equipment and lab supplies.
+- `POST /api/v1/facilities/{facility}/lab-tests` — Configure test availability using `diagnostic_test_catalog` (cross-facility equipment/departments rejected `422`).
+- `PUT|PATCH /api/v1/facilities/{facility}/lab-tests/{labTest}` — Update availability status (`AVAILABLE`, `LIMITED`, `UNAVAILABLE`, `MAINTENANCE`) and department/equipment/reagent links (`is_available` kept synchronized unless explicitly supplied); cross-facility IDOR returns `404`.
+- `DELETE /api/v1/facilities/{facility}/lab-tests/{labTest}` — `SYSTEM_ADMIN` only (`403` for `MINISTRY_USER`).
+
+### Oxygen Cylinders & Lifecycle (`OxygenCylinderController`, `OxygenCylinderPolicy`)
+- `GET /api/v1/oxygen-cylinders` — Paginated cylinders + summary status counts (`full`, `empty`, `in_use`, `maintenance`, `damaged`, `withdrawn`).
+- `POST /api/v1/oxygen-cylinders` — Register cylinder (`unique serial_number`) and record initial `RECEIVE` movement.
+- `GET /api/v1/oxygen-cylinders/{cylinder}` — Cylinder details + full append-only movement history (`fromFacility` / `toFacility` included).
+- `POST /api/v1/oxygen-cylinders/{cylinder}/transition` — Locked state-machine transition (`FILL`, `DISPATCH`, `RETURN`, `TRANSFER`, `MAINTENANCE_START`, `MAINTENANCE_COMPLETE`, `MARK_DAMAGED`, `WITHDRAW`, `ADJUSTMENT` [`SYSTEM_ADMIN` only]); restricts `RETURN` target status strictly to `EMPTY`, `FULL`, or `DAMAGED` (requiring documented `reason` for `DAMAGED`), validates target facility ownership on `TRANSFER`, clears source facility department/warehouse/location associations on cross-facility transfer when omitted, and records every mutation + audit log atomically.

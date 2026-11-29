@@ -120,6 +120,26 @@ class HealthFacility extends Model
         return $this->hasMany(FacilityNeed::class, 'facility_id');
     }
 
+    public function warehouses(): HasMany
+    {
+        return $this->hasMany(Warehouse::class, 'facility_id');
+    }
+
+    public function diagnosticTests(): HasMany
+    {
+        return $this->hasMany(FacilityDiagnosticTest::class, 'facility_id');
+    }
+
+    public function labTests(): HasMany
+    {
+        return $this->hasMany(FacilityDiagnosticTest::class, 'facility_id');
+    }
+
+    public function oxygenCylinders(): HasMany
+    {
+        return $this->hasMany(OxygenCylinder::class, 'facility_id');
+    }
+
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(UserAccount::class, 'created_by_user_id');

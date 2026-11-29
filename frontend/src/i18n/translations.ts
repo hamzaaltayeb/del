@@ -17,6 +17,10 @@ export interface TranslationDictionary {
     facilitiesManagement: string;
     staff: string;
     assignments: string;
+    pharmacy: string;
+    warehouses: string;
+    laboratory: string;
+    oxygen: string;
     dashboard: string;
     profile: string;
     login: string;
@@ -284,6 +288,157 @@ export interface TranslationDictionary {
     yes: string;
     no: string;
   };
+  phase3: {
+    pharmacy: {
+      title: string;
+      subtitle: string;
+      batchesTab: string;
+      receiveTab: string;
+      issueFefoTab: string;
+      alertsTab: string;
+      catalogTab: string;
+      selectWarehouse: string;
+      selectMedicine: string;
+      batchNumber: string;
+      unitOfMeasure: string;
+      quantityReceived: string;
+      quantityRemaining: string;
+      lowStockThreshold: string;
+      manufacturingDate: string;
+      expiryDate: string;
+      supplierName: string;
+      storageLocation: string;
+      issueQuantity: string;
+      destinationFacility: string;
+      destinationDepartment: string;
+      reason: string;
+      allowExpiredException: string;
+      allowCrossFacilityEmergency: string;
+      crossFacilityNotice: string;
+      lowStockOnlyFilter: string;
+      loadingAlerts: string;
+      noAlertItems: string;
+      threshold: string;
+      issueSubmit: string;
+      fefoAllocationsTitle: string;
+      expiredAlert: string;
+      nearExpiryAlert: string;
+      lowStockAlert: string;
+      zeroStockAlert: string;
+      recordMovement: string;
+      movementType: string;
+      movementQty: string;
+      addMedicineTitle: string;
+      dosageForm: string;
+      strength: string;
+      validationReceive: string;
+      validationDates: string;
+      validationIssue: string;
+    };
+    warehouse: {
+      title: string;
+      subtitle: string;
+      warehousesTab: string;
+      transfersTab: string;
+      ledgerTab: string;
+      newWarehouse: string;
+      warehouseCode: string;
+      warehouseType: string;
+      linkedFacility: string;
+      linkedLocality: string;
+      editWarehouse: string;
+      activeStatus: string;
+      activeLabel: string;
+      inactiveLabel: string;
+      deactivate: string;
+      reactivate: string;
+      reconciliationBtn: string;
+      reconciliationTitle: string;
+      batchRemainingTotal: string;
+      ledgerDeltaTotal: string;
+      reconciliationMismatch: string;
+      addTransferItem: string;
+      removeTransferItem: string;
+      dispatchedQty: string;
+      discrepancyQty: string;
+      cancelTransfer: string;
+      cancellationReason: string;
+      cancelTransferConfirm: string;
+      transferItemsCount: string;
+      validationDiscrepancyReason: string;
+      dispatchTransfer: string;
+      sourceWarehouse: string;
+      destinationWarehouse: string;
+      sourceBatch: string;
+      transferQuantity: string;
+      confirmReceipt: string;
+      receivedQuantity: string;
+      discrepancyReason: string;
+      discrepancyNotes: string;
+      reconciliationConsistent: string;
+      ledgerBalanceAfter: string;
+      ledgerReference: string;
+      validationWarehouse: string;
+      validationTransferSame: string;
+    };
+    laboratory: {
+      title: string;
+      subtitle: string;
+      noPatientNotice: string;
+      testsTab: string;
+      suppliesTab: string;
+      selectFacility: string;
+      selectTest: string;
+      linkedDepartment: string;
+      linkedEquipment: string;
+      requiredReagent: string;
+      availabilityStatus: string;
+      addFacilityTest: string;
+      editTest: string;
+      addSupplyTitle: string;
+      supplyCategory: string;
+      receiveSupplyTitle: string;
+      consumeSupplyTitle: string;
+      destinationFacility: string;
+      destinationDepartment: string;
+      allowCrossFacilityEmergency: string;
+    };
+    oxygen: {
+      title: string;
+      subtitle: string;
+      registerCylinder: string;
+      serialNumber: string;
+      capacityLiters: string;
+      locationNote: string;
+      lastFilled: string;
+      lastInspected: string;
+      transitionAction: string;
+      pressureBar: string;
+      volumeLiters: string;
+      historyTitle: string;
+      destinationWarehouse: string;
+      destinationDepartment: string;
+      returnTargetStatus: string;
+      adjustmentTargetStatus: string;
+      damagedReasonRequired: string;
+      crossFacilityTransferHint: string;
+      summaryFull: string;
+      summaryEmpty: string;
+      summaryInUse: string;
+      summaryMaintenance: string;
+      summaryDamaged: string;
+      summaryWithdrawn: string;
+    };
+    enums: {
+      warehouseTypes: Record<string, string>;
+      movementTypes: Record<string, string>;
+      transferStatuses: Record<string, string>;
+      labStatuses: Record<string, string>;
+      labCategories: Record<string, string>;
+      oxygenStatuses: Record<string, string>;
+      oxygenMovements: Record<string, string>;
+    };
+  };
 }
 
 export const translations: Record<Language, TranslationDictionary> = {
@@ -304,6 +459,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       facilitiesManagement: 'إدارة المنشآت',
       staff: 'الكوادر الصحية',
       assignments: 'التكليفات',
+      pharmacy: 'الصيدلية',
+      warehouses: 'المستودعات',
+      laboratory: 'المعامل',
+      oxygen: 'الأكسجين',
       dashboard: 'لوحة التحكم',
       profile: 'الحساب الشخصي',
       login: 'دخول الوزارة',
@@ -668,6 +827,207 @@ export const translations: Record<Language, TranslationDictionary> = {
       yes: 'نعم',
       no: 'لا',
     },
+    phase3: {
+      pharmacy: {
+        title: 'إدارة الصيدلية والمخزون الدوائي',
+        subtitle: 'إدارة التشغيلات الدوائية والصرف بنظام الأقرب انتهاءً (FEFO) ومراقبة الصلاحية والرصيد',
+        batchesTab: 'تشغيلات الأدوية',
+        receiveTab: 'استلام تشغيلة',
+        issueFefoTab: 'صرف بنظام FEFO',
+        alertsTab: 'التنبيهات والمراقبة',
+        catalogTab: 'فهرس الأدوية',
+        selectWarehouse: 'اختر المستودع / مخزن الصيدلية',
+        selectMedicine: 'اختر الدواء من الفهرس',
+        batchNumber: 'رقم التشغيلة',
+        unitOfMeasure: 'وحدة القياس',
+        quantityReceived: 'الكمية المستلمة',
+        quantityRemaining: 'الرصيد المتبقي',
+        lowStockThreshold: 'حد التنبيه للانخفاض',
+        manufacturingDate: 'تاريخ التصنيع',
+        expiryDate: 'تاريخ الانتهاء',
+        supplierName: 'المورد / المصدر',
+        storageLocation: 'موقع التخزين',
+        issueQuantity: 'الكمية المطلوب صرفها',
+        destinationFacility: 'المنشأة المستلمة',
+        destinationDepartment: 'القسم المستلم',
+        reason: 'السبب / المرجع',
+        allowExpiredException: 'استثناء صرف منتهي الصلاحية (لمسؤول النظام فقط)',
+        allowCrossFacilityEmergency: 'إذن صرف طارئ عابر للمنشآت (لمسؤول النظام فقط)',
+        crossFacilityNotice: 'الصرف بين منشآت مختلفة يتطلب تحويل مخزني أو إذن طوارئ لمسؤول النظام مع سبب موثق.',
+        lowStockOnlyFilter: 'مخزون منخفض فقط',
+        loadingAlerts: 'جارٍ تحميل التنبيهات...',
+        noAlertItems: 'لا توجد تشغيلات ضمن هذه الفئة.',
+        threshold: 'حد التنبيه',
+        issueSubmit: 'تنفيذ الصرف بنظام FEFO',
+        fefoAllocationsTitle: 'التشغيلات المخصصة بالصرف (FEFO)',
+        expiredAlert: 'أصناف منتهية الصلاحية برصيد',
+        nearExpiryAlert: 'أصناف قريبة الانتهاء (خلال ٩٠ يوماً)',
+        lowStockAlert: 'تنبيه انخفاض الرصيد',
+        zeroStockAlert: 'أصناف نفد رصيدها',
+        recordMovement: 'تسجيل حركة تشغيلة',
+        movementType: 'نوع الحركة',
+        movementQty: 'الكمية',
+        addMedicineTitle: 'إضافة صنف لفهرس الأدوية',
+        dosageForm: 'الشكل الصيدلاني',
+        strength: 'التركيز',
+        validationReceive: 'يرجى تحديد المستودع والدواء ورقم التشغيلة وكمية موجبة.',
+        validationDates: 'تاريخ الانتهاء لا يمكن أن يسبق تاريخ التصنيع.',
+        validationIssue: 'يرجى تحديد المستودع والدواء وكمية صرف أكبر من الصفر.',
+      },
+      warehouse: {
+        title: 'إدارة المستودعات والتحويلات وسجل الحركة',
+        subtitle: 'هيكلة المستودعات، التحويلات المخزنية، تأكيد الاستلام والفروقات، ودفتر الأستاذ غير القابل للتعديل',
+        warehousesTab: 'المستودعات والمخازن',
+        transfersTab: 'التحويلات المخزنية',
+        ledgerTab: 'دفتر حركة المخزون',
+        newWarehouse: 'إضافة مستودع / مخزن',
+        warehouseCode: 'رمز المستودع',
+        warehouseType: 'نوع المستودع',
+        linkedFacility: 'المنشأة المرتبطة',
+        linkedLocality: 'المحلية',
+        editWarehouse: 'تعديل المستودع',
+        activeStatus: 'الحالة',
+        activeLabel: 'نشط',
+        inactiveLabel: 'معطل',
+        deactivate: 'تعطيل',
+        reactivate: 'إعادة تفعيل',
+        reconciliationBtn: 'المطابقة والتفاصيل',
+        reconciliationTitle: 'مطابقة دفتر المخزون للمستودع',
+        batchRemainingTotal: 'إجمالي أرصدة التشغيلات',
+        ledgerDeltaTotal: 'إجمالي حركات دفتر الأستاذ',
+        reconciliationMismatch: 'تم رصد عدم تطابق بين الأرصدة ودفتر الأستاذ',
+        addTransferItem: 'إضافة تشغيلة أخرى',
+        removeTransferItem: 'إزالة',
+        dispatchedQty: 'المرسل',
+        discrepancyQty: 'الفرق',
+        cancelTransfer: 'إلغاء التحويل',
+        cancellationReason: 'سبب الإلغاء',
+        cancelTransferConfirm: 'تأكيد إلغاء التحويل',
+        transferItemsCount: 'التشغيلات',
+        validationDiscrepancyReason: 'يجب توثيق سبب الفرق عندما تكون الكمية المستلمة أقل من الكمية المرسلة.',
+        dispatchTransfer: 'إرسال تحويل مخزني',
+        sourceWarehouse: 'المستودع المُرسل',
+        destinationWarehouse: 'المستودع المُستقبل',
+        sourceBatch: 'التشغيلة المصدر',
+        transferQuantity: 'الكمية المحوّلة',
+        confirmReceipt: 'تأكيد الاستلام',
+        receivedQuantity: 'الكمية المستلمة فعلياً',
+        discrepancyReason: 'سبب الفرق (إن وجد)',
+        discrepancyNotes: 'ملاحظات الاستلام والفروقات',
+        reconciliationConsistent: 'مطابقة دفتر الأستاذ مع أرصدة التشغيلات سليمة',
+        ledgerBalanceAfter: 'الرصيد بعد الحركة',
+        ledgerReference: 'المرجع',
+        validationWarehouse: 'يرجى إدخال رمز المستودع واسمه بالعربية ونوعه.',
+        validationTransferSame: 'يجب اختيار مستودع مصدر ومستودع وجهة مختلفين وكمية صالحة.',
+      },
+      laboratory: {
+        title: 'إدارة المعامل والفحوصات والكواشف',
+        subtitle: 'إعداد جاهزية الفحوصات التشخيصية وربط الأجهزة ومخزون الكواشف والمستهلكات',
+        noPatientNotice: 'ملاحظة: يقتصر هذا القسم على جاهزية الفحوصات ومخزون الكواشف ولا يخزن أي بيانات مرضى أو نتائج عينات.',
+        testsTab: 'فحوصات المنشأة',
+        suppliesTab: 'الكواشف والمستهلكات',
+        selectFacility: 'اختر المنشأة الصحية',
+        selectTest: 'اختر الفحص من الفهرس',
+        linkedDepartment: 'القسم المرتبط',
+        linkedEquipment: 'الجهاز المرتبط (المرحلة ٢)',
+        requiredReagent: 'الكاشف المطلوب',
+        availabilityStatus: 'حالة التوفر',
+        addFacilityTest: 'تفعيل / إضافة فحص للمنشأة',
+        editTest: 'تعديل الربط',
+        addSupplyTitle: 'إضافة صنف لفهرس الكواشف',
+        supplyCategory: 'تصنيف المستلزم',
+        receiveSupplyTitle: 'استلام كواشف ومستهلكات',
+        consumeSupplyTitle: 'صرف كواشف (FEFO)',
+        destinationFacility: 'المنشأة المستلمة',
+        destinationDepartment: 'القسم المستلم',
+        allowCrossFacilityEmergency: 'صرف طارئ عابر للمنشآت (لمسؤول النظام فقط)',
+      },
+      oxygen: {
+        title: 'إدارة أسطوانات وإمدادات الأكسجين',
+        subtitle: 'متابعة حالة الأسطوانات، التعبئة، الصرف والإرجاع، الصيانة، وسجل التتبع التاريخي',
+        registerCylinder: 'تسجيل أسطوانة جديدة',
+        serialNumber: 'الرقم التسلسلي',
+        capacityLiters: 'السعة (لتر)',
+        locationNote: 'الموقع الحالي',
+        lastFilled: 'آخر تعبئة',
+        lastInspected: 'آخر فحص',
+        transitionAction: 'تنفيذ حركة',
+        pressureBar: 'الضغط (بار)',
+        volumeLiters: 'الحجم (لتر)',
+        historyTitle: 'سجل حركات الأسطوانة',
+        destinationWarehouse: 'المخزن المستلم (الوجهة)',
+        destinationDepartment: 'القسم المستلم',
+        returnTargetStatus: 'الحالة بعد الإرجاع',
+        adjustmentTargetStatus: 'الحالة الجديدة (تعديل إداري)',
+        damagedReasonRequired: 'يجب إدخال سبب واضح عند إرجاع الأسطوانة كـ "تالفة".',
+        crossFacilityTransferHint: 'سيتم نقل ملكية الأسطوانة للمنشأة المحددة وتصفير ارتباطات المنشأة السابقة ما لم يتم اختيار قسم أو مخزن للوجهة.',
+        summaryFull: 'ممتلئة',
+        summaryEmpty: 'فارغة',
+        summaryInUse: 'قيد الاستخدام',
+        summaryMaintenance: 'صيانة',
+        summaryDamaged: 'تالفة',
+        summaryWithdrawn: 'مسحوبة من الخدمة',
+      },
+      enums: {
+        warehouseTypes: {
+          CENTRAL_WAREHOUSE: 'مستودع مركزي',
+          REGIONAL_WAREHOUSE: 'مستودع إقليمي',
+          FACILITY_STORE: 'مخزن منشأة',
+          PHARMACY_STORE: 'مخزن صيدلية',
+          LABORATORY_STORE: 'مخزن معمل',
+          OXYGEN_STORE: 'مخزن أكسجين',
+        },
+        movementTypes: {
+          OPENING_BALANCE: 'رصيد افتتاحي',
+          RECEIPT: 'استلام',
+          ISSUE: 'صرف',
+          TRANSFER_OUT: 'تحويل صادر',
+          TRANSFER_IN: 'تحويل وارد',
+          RETURN: 'مرتجع',
+          ADJUSTMENT: 'تسوية معتمدة',
+          LOSS_DAMAGE: 'فاقد / تلف',
+          EXPIRY_DISPOSAL: 'إتلاف منتهي الصلاحية',
+        },
+        transferStatuses: {
+          DISPATCHED: 'تم الإرسال',
+          PARTIALLY_RECEIVED: 'مستلم جزئياً (بفروقات)',
+          RECEIVED: 'مستلم بالكامل',
+          CANCELLED: 'ملغى',
+        },
+        labStatuses: {
+          AVAILABLE: 'متاح',
+          LIMITED: 'محدود',
+          UNAVAILABLE: 'غير متاح',
+          MAINTENANCE: 'تحت الصيانة',
+        },
+        labCategories: {
+          REAGENT: 'كاشف مخبري',
+          CONSUMABLE: 'مستهلكات',
+          KIT: 'طقم فحص',
+          CONTROL: 'مادة معايرة',
+        },
+        oxygenStatuses: {
+          FULL: 'ممتلئة',
+          EMPTY: 'فارغة',
+          IN_USE: 'قيد الاستخدام',
+          MAINTENANCE: 'صيانة',
+          DAMAGED: 'تالفة',
+          WITHDRAWN: 'مسحوبة',
+        },
+        oxygenMovements: {
+          RECEIVE: 'تسجيل استلام',
+          FILL: 'تعبئة',
+          DISPATCH: 'صرف للاستخدام',
+          RETURN: 'إرجاع للمخزن',
+          TRANSFER: 'نقل لمنشأة أخرى',
+          MAINTENANCE_START: 'إدخال صيانة',
+          MAINTENANCE_COMPLETE: 'إتمام الصيانة',
+          MARK_DAMAGED: 'تسجيل تلف',
+          WITHDRAW: 'سحب من الخدمة',
+          ADJUSTMENT: 'تعديل إداري',
+        },
+      },
+    },
   },
   en: {
     app: {
@@ -686,6 +1046,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       facilitiesManagement: 'Manage Facilities',
       staff: 'Workforce',
       assignments: 'Assignments',
+      pharmacy: 'Pharmacy',
+      warehouses: 'Warehouses',
+      laboratory: 'Laboratory',
+      oxygen: 'Oxygen',
       dashboard: 'Dashboard',
       profile: 'Profile',
       login: 'Ministry Login',
@@ -1049,6 +1413,207 @@ export const translations: Record<Language, TranslationDictionary> = {
       back: 'Back',
       yes: 'Yes',
       no: 'No',
+    },
+    phase3: {
+      pharmacy: {
+        title: 'Pharmacy & Medicine Stock Management',
+        subtitle: 'Batch-tracked medicine inventory, backend-enforced FEFO issuing, and expiry/stock monitoring',
+        batchesTab: 'Medicine Batches',
+        receiveTab: 'Receive Batch',
+        issueFefoTab: 'FEFO Issue',
+        alertsTab: 'Alerts & Monitoring',
+        catalogTab: 'Medicine Catalog',
+        selectWarehouse: 'Select Warehouse / Pharmacy Store',
+        selectMedicine: 'Select Medicine from Catalog',
+        batchNumber: 'Batch / Lot Number',
+        unitOfMeasure: 'Unit of Measure',
+        quantityReceived: 'Quantity Received',
+        quantityRemaining: 'Remaining Balance',
+        lowStockThreshold: 'Low-Stock Threshold',
+        manufacturingDate: 'Manufacturing Date',
+        expiryDate: 'Expiry Date',
+        supplierName: 'Supplier / Source',
+        storageLocation: 'Storage Location',
+        issueQuantity: 'Quantity to Issue',
+        destinationFacility: 'Destination Facility',
+        destinationDepartment: 'Destination Department',
+        reason: 'Reason / Reference',
+        allowExpiredException: 'Exceptional Expired Issue (SYSTEM_ADMIN only)',
+        allowCrossFacilityEmergency: 'Cross-Facility Emergency Issue (SYSTEM_ADMIN only)',
+        crossFacilityNotice: 'Cross-facility stock movement normally requires a Warehouse Transfer; emergency direct issue requires SYSTEM_ADMIN and a documented reason.',
+        lowStockOnlyFilter: 'Low-stock batches only',
+        loadingAlerts: 'Loading stock alerts...',
+        noAlertItems: 'No batches match this alert category.',
+        threshold: 'Threshold',
+        issueSubmit: 'Execute FEFO Issue',
+        fefoAllocationsTitle: 'Allocated Batches (FEFO)',
+        expiredAlert: 'Expired Stock with Balance',
+        nearExpiryAlert: 'Near-Expiry Batches (90 days)',
+        lowStockAlert: 'Low-Stock Warnings',
+        zeroStockAlert: 'Zero-Stock Batches',
+        recordMovement: 'Record Batch Movement',
+        movementType: 'Movement Type',
+        movementQty: 'Quantity',
+        addMedicineTitle: 'Extend Medicine Catalog',
+        dosageForm: 'Dosage Form',
+        strength: 'Strength',
+        validationReceive: 'Please select a warehouse, medicine, batch number, and positive quantity.',
+        validationDates: 'Expiry date cannot be earlier than manufacturing date.',
+        validationIssue: 'Please select a warehouse, medicine, and positive issue quantity.',
+      },
+      warehouse: {
+        title: 'Warehouses, Transfers & Stock Ledger',
+        subtitle: 'Warehouse structure, inter-store transfers, receipt confirmation & discrepancy handling, and immutable ledger',
+        warehousesTab: 'Warehouses & Stores',
+        transfersTab: 'Stock Transfers',
+        ledgerTab: 'Stock Ledger',
+        newWarehouse: 'Create Warehouse / Store',
+        warehouseCode: 'Warehouse Code',
+        warehouseType: 'Warehouse Type',
+        linkedFacility: 'Linked Facility',
+        linkedLocality: 'Locality',
+        editWarehouse: 'Edit Warehouse',
+        activeStatus: 'Status',
+        activeLabel: 'Active',
+        inactiveLabel: 'Inactive',
+        deactivate: 'Deactivate',
+        reactivate: 'Reactivate',
+        reconciliationBtn: 'Reconcile & Details',
+        reconciliationTitle: 'Warehouse Stock Ledger Reconciliation',
+        batchRemainingTotal: 'Batch Remaining Total',
+        ledgerDeltaTotal: 'Ledger Delta Total',
+        reconciliationMismatch: 'Mismatch detected between batch balances and ledger',
+        addTransferItem: 'Add Another Batch Item',
+        removeTransferItem: 'Remove',
+        dispatchedQty: 'Dispatched',
+        discrepancyQty: 'Discrepancy',
+        cancelTransfer: 'Cancel Transfer',
+        cancellationReason: 'Cancellation Reason',
+        cancelTransferConfirm: 'Confirm Transfer Cancellation',
+        transferItemsCount: 'Items',
+        validationDiscrepancyReason: 'A discrepancy reason is required whenever received quantity is less than dispatched quantity.',
+        dispatchTransfer: 'Dispatch Transfer',
+        sourceWarehouse: 'Source Warehouse',
+        destinationWarehouse: 'Destination Warehouse',
+        sourceBatch: 'Source Batch',
+        transferQuantity: 'Transfer Quantity',
+        confirmReceipt: 'Confirm Receipt',
+        receivedQuantity: 'Actual Received Quantity',
+        discrepancyReason: 'Discrepancy Reason (if any)',
+        discrepancyNotes: 'Receipt & Discrepancy Notes',
+        reconciliationConsistent: 'Ledger vs. batch balances reconciled cleanly',
+        ledgerBalanceAfter: 'Balance After',
+        ledgerReference: 'Reference',
+        validationWarehouse: 'Please enter warehouse code, Arabic name, and type.',
+        validationTransferSame: 'Please select distinct source and destination warehouses and valid quantity.',
+      },
+      laboratory: {
+        title: 'Laboratory Operations, Tests & Supplies',
+        subtitle: 'Facility diagnostic test availability, Phase 2 equipment linking, and reagent/consumable inventory',
+        noPatientNotice: 'Notice: This module manages diagnostic readiness and reagent stock only. No patient records, specimens, or test results are stored.',
+        testsTab: 'Facility Tests',
+        suppliesTab: 'Reagents & Supplies',
+        selectFacility: 'Select Health Facility',
+        selectTest: 'Select Diagnostic Test',
+        linkedDepartment: 'Linked Department',
+        linkedEquipment: 'Linked Equipment (Phase 2)',
+        requiredReagent: 'Required Reagent / Supply',
+        availabilityStatus: 'Availability Status',
+        addFacilityTest: 'Configure Facility Test',
+        editTest: 'Edit Mapping',
+        addSupplyTitle: 'Extend Lab Supply Catalog',
+        supplyCategory: 'Supply Category',
+        receiveSupplyTitle: 'Receive Lab Supplies',
+        consumeSupplyTitle: 'Consume / Issue Lab Supplies (FEFO)',
+        destinationFacility: 'Destination Facility',
+        destinationDepartment: 'Destination Department',
+        allowCrossFacilityEmergency: 'Cross-facility emergency issue (SYSTEM_ADMIN only)',
+      },
+      oxygen: {
+        title: 'Oxygen Cylinders & Supply Management',
+        subtitle: 'Track cylinder statuses, refilling, dispatch, returns, maintenance, and immutable history',
+        registerCylinder: 'Register Cylinder',
+        serialNumber: 'Serial Number',
+        capacityLiters: 'Capacity (Liters)',
+        locationNote: 'Current Location',
+        lastFilled: 'Last Filled',
+        lastInspected: 'Last Inspected',
+        transitionAction: 'Execute Movement',
+        pressureBar: 'Pressure (Bar)',
+        volumeLiters: 'Volume (Liters)',
+        historyTitle: 'Cylinder Movement History',
+        destinationWarehouse: 'Destination Warehouse',
+        destinationDepartment: 'Destination Department',
+        returnTargetStatus: 'Condition Upon Return',
+        adjustmentTargetStatus: 'Target Status (Admin Adjustment)',
+        damagedReasonRequired: 'A documented reason is required when returning a cylinder as DAMAGED.',
+        crossFacilityTransferHint: 'Cylinder facility ownership will transfer to the destination facility; previous department/warehouse assignments clear unless destination equivalents are selected.',
+        summaryFull: 'Full',
+        summaryEmpty: 'Empty',
+        summaryInUse: 'In Use',
+        summaryMaintenance: 'Maintenance',
+        summaryDamaged: 'Damaged',
+        summaryWithdrawn: 'Withdrawn',
+      },
+      enums: {
+        warehouseTypes: {
+          CENTRAL_WAREHOUSE: 'Central Warehouse',
+          REGIONAL_WAREHOUSE: 'Regional Warehouse',
+          FACILITY_STORE: 'Facility Store',
+          PHARMACY_STORE: 'Pharmacy Store',
+          LABORATORY_STORE: 'Laboratory Store',
+          OXYGEN_STORE: 'Oxygen Store',
+        },
+        movementTypes: {
+          OPENING_BALANCE: 'Opening Balance',
+          RECEIPT: 'Receipt',
+          ISSUE: 'Issue',
+          TRANSFER_OUT: 'Transfer Out',
+          TRANSFER_IN: 'Transfer In',
+          RETURN: 'Return',
+          ADJUSTMENT: 'Approved Adjustment',
+          LOSS_DAMAGE: 'Loss / Damage',
+          EXPIRY_DISPOSAL: 'Expiry Disposal',
+        },
+        transferStatuses: {
+          DISPATCHED: 'Dispatched',
+          PARTIALLY_RECEIVED: 'Partially Received (Discrepancy)',
+          RECEIVED: 'Received',
+          CANCELLED: 'Cancelled',
+        },
+        labStatuses: {
+          AVAILABLE: 'Available',
+          LIMITED: 'Limited',
+          UNAVAILABLE: 'Unavailable',
+          MAINTENANCE: 'Maintenance',
+        },
+        labCategories: {
+          REAGENT: 'Reagent',
+          CONSUMABLE: 'Consumable',
+          KIT: 'Test Kit',
+          CONTROL: 'Control Material',
+        },
+        oxygenStatuses: {
+          FULL: 'Full',
+          EMPTY: 'Empty',
+          IN_USE: 'In Use',
+          MAINTENANCE: 'Maintenance',
+          DAMAGED: 'Damaged',
+          WITHDRAWN: 'Withdrawn',
+        },
+        oxygenMovements: {
+          RECEIVE: 'Registered / Received',
+          FILL: 'Fill / Refill',
+          DISPATCH: 'Dispatch to Ward',
+          RETURN: 'Return to Store',
+          TRANSFER: 'Transfer Facility',
+          MAINTENANCE_START: 'Send to Maintenance',
+          MAINTENANCE_COMPLETE: 'Complete Maintenance',
+          MARK_DAMAGED: 'Mark Damaged',
+          WITHDRAW: 'Withdraw from Service',
+          ADJUSTMENT: 'Admin Adjustment',
+        },
+      },
     },
   },
 };
